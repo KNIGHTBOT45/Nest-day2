@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Administration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>City Hospital</h2>
+
+        <ul>
+            <li onclick="showPage('dashboard')">Dashboard</li>
+            <li onclick="showPage('patients')">Patients</li>
+            <li onclick="showPage('doctors')">Doctors</li>
+            <li onclick="showPage('appointments')">Appointments</li>
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <header>
+            <h2>Hospital Administration</h2>
+            <span>Admin Panel</span>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Patients</h3>
+                    <p id="patientCount">120</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Doctors</h3>
+                    <p>25</p>
+                </div>
+
+                <div class="card">
+                    <h3>Appointments</h3>
+                    <p id="appointmentCount">45</p>
+                </div>
+
+                <div class="card">
+                    <h3>Available Beds</h3>
+                    <p>35</p>
+                </div>
+            </div>
+
+            <h2>Welcome to City Hospital</h2>
+            <p>Manage hospital operations from one place.</p>
+        </section>
+
+        <!-- Patients -->
+        <section id="patients" class="page hidden">
+            <h2>Patient Management</h2>
+
+            <input type="text" id="searchPatient"
+                   placeholder="Search patient..."
+                   onkeyup="searchPatients()">
+
+            <button onclick="addPatient()">Add Patient</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody id="patientTable">
+                    <tr>
+                        <td>1</td>
+                        <td>John</td>
+                        <td>25</td>
+                        <td>Cardiology</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Mary</td>
+                        <td>30</td>
+                        <td>Neurology</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>David</td>
+                        <td>40</td>
+                        <td>Orthopedics</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Doctors -->
+        <section id="doctors" class="page hidden">
+            <h2>Doctor Management</h2>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Doctor Name</th>
+                    <th>Department</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>Dr. Smith</td>
+                    <td>Cardiology</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Dr. James</td>
+                    <td>Neurology</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Dr. John</td>
+                    <td>Orthopedics</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Appointments -->
+        <section id="appointments" class="page hidden">
+            <h2>Appointment Management</h2>
+
+            <table>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                </tr>
+
+                <tr>
+                    <td>John</td>
+                    <td>Dr. Smith</td>
+                    <td>02-12-2026</td>
+                </tr>
+
+                <tr>
+                    <td>Mary</td>
+                    <td>Dr. James</td>
+                    <td>03-12-2026</td>
+                </tr>
+            </table>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
